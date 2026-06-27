@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ucapan Ulang Tahun Naya</title>
+  <style>
+    :root {
+      --pink: #ff5fa2;
+      --purple: #8a3ffc;
+      --lavender: #f8d7ff;
+      --text: #2e114f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #ffeef9 0%, #ffd7f4 45%, #b989ff 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.35), transparent 30%);
+    }
+
+    body::after {
+      background: radial-gradient(circle at bottom right, rgba(255,255,255,0.2), transparent 35%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      text-align: center;
+      padding: 26px 16px 24px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 16px 46px rgba(87, 33, 122, 0.13);
+      margin-bottom: 22px;
+      animation: fadeUp 0.8s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "🎂";
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-size: 3rem;
+      animation: bounce 2s infinite;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      letter-spacing: 0.08em;
+      color: var(--pink);
+      text-shadow: 0 2px 8px rgba(255,95,162,0.18);
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1rem;
+      color: #6f4a8d;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 24px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
+      padding: 22px;
+      margin-bottom: 22px;
+      animation: fadeUp 0.95s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "✨";
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 1.3rem;
+      animation: spin 6s linear infinite;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.24rem;
+      color: #5f2f80;
+    }
+
+    .message-card p {
+      font-size: 1.06rem;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .birthday-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff83b1, #a66dff);
+      color: white;
+      font-weight: 600;
+      animation: pulse 2s infinite;
+    }
+
+    .preview {
+      display: grid;
+      gap: 18px;
+    }
+
+    .preview article {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #fff3fe, #f6e5ff);
+      padding: 14px;
+      animation: fadeUp 0.7s ease both;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview article img,
+    .preview article video {
+      width: min(100%, 420px);
+      margin: 0 auto;
+      border-radius: 16px;
+      max-height: 760px;
+      min-height: 280px;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 9 / 16;
+      object-position: center;
+      background: #f8e7ff;
+    }
+
+    .preview article .media-label {
+      font-weight: 600;
+      color: #6c3d91;
+      line-height: 1.5;
+    }
+
+    .preview article audio {
+      width: 100%;
+      border-radius: 12px;
+      background: #fff;
+      padding: 6px;
+    }
+
+    .no-content {
+      color: #7d5f8c;
+      font-size: 0.98rem;
+      text-align: center;
+      padding: 16px 12px;
+      border: 1px dashed #d8a2e6;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.75);
+    }
+
+    .input-group {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      border: 1px solid #d3b0e8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      outline: none;
+      background: white;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: #8a3ffc;
+      box-shadow: 0 0 0 4px rgba(138,63,252,0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff65a9, #8f54ff);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 12px 26px rgba(138,63,252,0.2);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(138,63,252,0.24);
+    }
+
+    .share-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff6fe;
+      border: 1px solid #e8c4f0;
+    }
+
+    .share-box p {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: #6b4f85;
+    }
+
+    .share-link {
+      word-break: break-all;
+      font-size: 0.92rem;
+      color: #7a3ff0;
+      margin-top: 8px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .floating-heart,
+    .floating-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.85;
+      animation: floatUp linear infinite;
+    }
+
+    .floating-heart {
+      font-size: 1.3rem;
+      color: #ff6ca8;
+    }
+
+    .floating-star {
+      font-size: 1rem;
+      color: #ffd96a;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      10% { opacity: 0.9; }
+      100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (min-width: 760px) {
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Selamat Ulang Tahun, Naya!</h1>
+      <p>Hari ini adalah hari yang istimewa , karena kamu semakin tumbuh, semakin cantik, dan semakin berharga di hati kita.</p>
+      <span class="birthday-badge">🎉 Semakin cantik, semakin bahagia</span>
+    </header>
+
+    <section class="card message-card">
+      <h2 class="section-title">Pesan Khusus</h2>
+      <p id="messageText">Selamat ulang tahun, Naya! Semoga hari ini penuh senyum, kebahagiaan, dan momen indah yang akan selalu kamu ingat.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Preview Foto, Video & Musik</h2>
+      <div class="preview" id="previewArea">
+        <div class="no-content" id="emptyPreview">Belum ada foto atau video. Tambahkan file dari form di bawah untuk membuat kartu semakin hidup.</div>
+      </div>
+      <div class="input-group" style="margin-top: 16px;">
+        <label for="audioPlayer">Musik Latar</label>
+        <audio id="audioPlayer" controls>
+          <source id="audioSource" src="" type="audio/mpeg" />
+          Browser Anda tidak mendukung pemutaran audio.
+        </audio>
+        <small style="color: #6b4f85; display: block; margin-top: 8px;">Jika ada file audio di folder yang sama, musik akan diputar otomatis. Anda juga bisa memilih file dari tombol di bawah.</small>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Isi Detail Ucapan</h2>
+      <form id="greetingForm">
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="nameInput">Nama Penerima</label>
+            <input id="nameInput" type="text" value="Naya" placeholder="Contoh: Naya" />
+          </div>
+          <div class="input-group">
+            <label for="messageInput">Pesan Tambahan</label>
+            <textarea id="messageInput" rows="4" placeholder="Tulis kata-kata spesial untuk Naya..."></textarea>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="imageInput">Pilih Foto</label>
+          <input id="imageInput" type="file" accept="image/*" multiple />
+          <small style="color: #6b4f85;">Bisa pilih lebih dari satu foto sekaligus.</small>
+        </div>
+
+        <div class="input-group">
+          <label for="videoInput">Pilih Video</label>
+          <input id="videoInput" type="file" accept="video/*" />
+        </div>
+
+        <div class="input-group">
+          <label for="audioInput">Pilih Audio</label>
+          <input id="audioInput" type="file" accept="audio/*" multiple />
+          <small style="color: #6b4f85;">Bisa pilih lebih dari satu audio sekaligus.</small>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
+          <button class="btn" type="submit">Perbarui Kartu</button>
+          <button class="btn" type="button" id="downloadBtn">Unduh Website</button>
+          <button class="btn" type="button" id="shareLinkBtn">Bagikan Link</button>
+        </div>
+
+        <div class="input-group">
+          <small style="color: #6b4f85; display: block; margin-top: 8px;">Untuk dipublikasikan, klik tombol di atas untuk mengunduh file HTML mandiri. File ini berisi media yang Anda pilih, sehingga bisa diunggah ke GitHub Pages atau Netlify tanpa kehilangan foto, video, dan audio.</small>
+        </div>
+
+        <div class="input-group">
+          <label for="publicUrlInput">URL Publik (opsional)</label>
+          <input id="publicUrlInput" type="url" placeholder="https://nama-user.github.io/birthday-card-website/" />
+          <small style="color: #6b4f85;">Jika situs sudah diunggah ke GitHub Pages/Netlify, masukkan URL publik di sini agar tautan yang dibagikan bisa dibuka dari mana saja.</small>
+        </div>
+
+        <div class="share-box">
+          <p>Untuk dikirim ke penerima lewat ponsel, bagikan tautan ini. Setelah situs di-host secara publik, tautan ini bisa dibuka dari mana saja.</p>
+          <div class="share-link" id="shareStatus">Siap dibagikan.</div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById('nameInput');
+    const messageInput = document.getElementById('messageInput');
+    const imageInput = document.getElementById('imageInput');
+    const videoInput = document.getElementById('videoInput');
+    const audioInput = document.getElementById('audioInput');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const audioSource = document.getElementById('audioSource');
+    const greetingForm = document.getElementById('greetingForm');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const shareLinkBtn = document.getElementById('shareLinkBtn');
+    const publicUrlInput = document.getElementById('publicUrlInput');
+    const shareStatus = document.getElementById('shareStatus');
+    const messageText = document.getElementById('messageText');
+    const previewArea = document.getElementById('previewArea');
+    const emptyPreview = document.getElementById('emptyPreview');
+    const DB_NAME = 'birthday-card-db';
+    const STORE_NAME = 'media';
+    let currentMediaState = { images: [], video: null, audios: [] };
+
+    function updateMessage() {
+      const recipient = nameInput.value.trim() || 'Naya';
+      const extra = messageInput.value.trim();
+      const recipientText = `Selamat ulang tahun, ${recipient}!`;
+      const extraText = extra
+        ? ` ${extra}`
+        : ' Semoga hari ini penuh senyum, kebahagiaan, dan momen indah yang akan selalu kamu ingat.';
+      messageText.textContent = recipientText + extraText;
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function createMediaEntry(file) {
+      return {
+        name: file.name,
+        type: file.type,
+        blob: file
+      };
+    }
+
+    function getCurrentMediaStateFromInputs() {
+      const images = Array.from(imageInput.files || [])
+        .filter((file) => file.type.startsWith('image/'))
+        .map(createMediaEntry);
+      const video = videoInput.files[0]
+        ? createMediaEntry(videoInput.files[0])
+        : null;
+      const audios = Array.from(audioInput.files || [])
+        .filter((file) => file.type.startsWith('audio/'))
+        .map(createMediaEntry);
+      return { images, video, audios };
+    }
+
+    function createAudioPreview(entry) {
+      const article = document.createElement('article');
+      const label = document.createElement('div');
+      const audioEl = document.createElement('audio');
+      const source = document.createElement('source');
+      const url = URL.createObjectURL(entry.blob);
+
+      label.className = 'media-label';
+      label.textContent = `Audio: ${entry.name}`;
+      audioEl.controls = true;
+      audioEl.preload = 'metadata';
+      source.src = url;
+      source.type = entry.type || 'audio/mpeg';
+      audioEl.appendChild(source);
+      article.appendChild(audioEl);
+      article.appendChild(label);
+      return article;
+    }
+
+    function renderMediaState(mediaState) {
+      previewArea.innerHTML = '';
+      const images = mediaState.images || [];
+      const video = mediaState.video;
+      const audios = mediaState.audios || [];
+      let hasContent = false;
+
+      images.forEach((entry) => {
+        const article = document.createElement('article');
+        const label = document.createElement('div');
+        const img = document.createElement('img');
+        const url = URL.createObjectURL(entry.blob);
+        label.className = 'media-label';
+        label.textContent = `Foto: ${entry.name}`;
+        img.src = url;
+        img.alt = entry.name;
+        article.appendChild(img);
+        article.appendChild(label);
+        previewArea.appendChild(article);
+        hasContent = true;
+      });
+
+      if (video && video.blob) {
+        const article = document.createElement('article');
+        const label = document.createElement('div');
+        const videoEl = document.createElement('video');
+        const url = URL.createObjectURL(video.blob);
+        label.className = 'media-label';
+        label.textContent = `Video: ${video.name}`;
+        videoEl.src = url;
+        videoEl.controls = true;
+        article.appendChild(videoEl);
+        article.appendChild(label);
+        previewArea.appendChild(article);
+        hasContent = true;
+      }
+
+      audios.forEach((entry) => {
+        if (entry.blob) {
+          previewArea.appendChild(createAudioPreview(entry));
+          hasContent = true;
+        }
+      });
+
+      if (!hasContent) {
+        previewArea.appendChild(emptyPreview);
+      }
+    }
+
+    function setAudioSource(entry, sourceType) {
+      const audioUrl = typeof entry === 'string' ? entry : URL.createObjectURL(entry.blob);
+      audioSource.src = audioUrl;
+      audioSource.type = sourceType || 'audio/mpeg';
+      audioPlayer.load();
+    }
+
+    function updateAudioFromState(mediaState) {
+      const firstAudio = (mediaState.audios || [])[0];
+      if (firstAudio && firstAudio.blob) {
+        setAudioSource(firstAudio, firstAudio.type || 'audio/mpeg');
+        return;
+      }
+
+      const defaultAudioCandidates = [
+        'c:/Users/Muhammad Zubair/Music/jatuh-suka.mp3.mpeg',
+        'c:/Users/Muhammad Zubair/Music/jatuh-suka.mp3',
+        'jatuh-suka.mp3',
+        'music.mp3',
+        'song.mp3',
+        'audio.mp3'
+      ];
+      let index = 0;
+
+      function tryNextCandidate() {
+        if (index >= defaultAudioCandidates.length) {
+          audioSource.src = '';
+          audioPlayer.load();
+          return;
+        }
+
+        const candidate = defaultAudioCandidates[index];
+        index += 1;
+        const testAudio = new Audio();
+        testAudio.preload = 'metadata';
+        testAudio.onerror = tryNextCandidate;
+        testAudio.oncanplaythrough = () => {
+          setAudioSource(candidate, 'audio/mpeg');
+        };
+        testAudio.src = candidate;
+      }
+
+      tryNextCandidate();
+    }
+
+    async function saveMediaState(mediaState) {
+      const db = await openMediaDB();
+      const transaction = db.transaction(STORE_NAME, 'readwrite');
+      const store = transaction.objectStore(STORE_NAME);
+      return new Promise((resolve, reject) => {
+        store.put({
+          id: 'current',
+          images: (mediaState.images || []).map((entry) => ({ name: entry.name, type: entry.type, blob: entry.blob })),
+          video: mediaState.video ? { name: mediaState.video.name, type: mediaState.video.type, blob: mediaState.video.blob } : null,
+          audios: (mediaState.audios || []).map((entry) => ({ name: entry.name, type: entry.type, blob: entry.blob }))
+        });
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+      });
+    }
+
+    async function loadSavedMediaState() {
+      const db = await openMediaDB();
+      const transaction = db.transaction(STORE_NAME, 'readonly');
+      const store = transaction.objectStore(STORE_NAME);
+      return new Promise((resolve, reject) => {
+        const request = store.get('current');
+        request.onsuccess = () => {
+          if (!request.result) {
+            resolve({ images: [], video: null, audios: [] });
+            return;
+          }
+
+          resolve({
+            images: (request.result.images || []).map((entry) => ({ name: entry.name, type: entry.type, blob: entry.blob })),
+            video: request.result.video ? { name: request.result.video.name, type: request.result.video.type, blob: request.result.video.blob } : null,
+            audios: (request.result.audios || []).map((entry) => ({ name: entry.name, type: entry.type, blob: entry.blob }))
+          });
+        };
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function syncMediaFromInputsAndPersist() {
+      const mediaState = getCurrentMediaStateFromInputs();
+      currentMediaState = mediaState;
+      renderMediaState(mediaState);
+      updateAudioFromState(mediaState);
+      await saveMediaState(mediaState);
+    }
+
+    async function openCardAsWebsite() {
+      const mediaState = (currentMediaState.images.length || currentMediaState.video || currentMediaState.audios.length)
+        ? currentMediaState
+        : await loadSavedMediaState();
+
+      const recipient = nameInput.value.trim() || 'Naya';
+      const extra = messageInput.value.trim();
+      const message = `${recipient ? `Selamat ulang tahun, ${recipient}!` : 'Selamat ulang tahun!'}${extra ? ` ${extra}` : ' Semoga hari ini penuh senyum, kebahagiaan, dan momen indah yang akan selalu kamu ingat.'}`;
+      const images = mediaState.images || [];
+      const videoEntry = mediaState.video;
+      const audioEntries = mediaState.audios || [];
+
+      const imageDataUrls = await Promise.all(images.map((entry) => readFileAsDataUrl(entry.blob)));
+      const videoDataUrl = videoEntry ? await readFileAsDataUrl(videoEntry.blob) : '';
+      const audioDataUrls = await Promise.all(audioEntries.map((entry) => readFileAsDataUrl(entry.blob)));
+
+      const mediaMarkup = [];
+      imageDataUrls.forEach((dataUrl, index) => {
+        mediaMarkup.push(`
+          <article>
+            <img src="${dataUrl}" alt="Foto ${index + 1}" />
+            <div class="media-label">Foto: ${escapeHtml(images[index].name)}</div>
+          </article>`);
+      });
+
+      if (videoDataUrl) {
+        mediaMarkup.push(`
+          <article>
+            <video controls>
+              <source src="${videoDataUrl}" type="${escapeHtml(videoEntry.type || 'video/mp4')}" />
+            </video>
+            <div class="media-label">Video: ${escapeHtml(videoEntry.name)}</div>
+          </article>`);
+      }
+
+      audioDataUrls.forEach((dataUrl, index) => {
+        mediaMarkup.push(`
+          <article>
+            <audio controls>
+              <source src="${dataUrl}" type="${escapeHtml(audioEntries[index].type || 'audio/mpeg')}" />
+            </audio>
+            <div class="media-label">Audio: ${escapeHtml(audioEntries[index].name)}</div>
+          </article>`);
+      });
+
+      const htmlContent = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ucapan Ulang Tahun Naya</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background: linear-gradient(135deg, #ffeef9 0%, #ffd7f4 45%, #b989ff 100%); color:#2e114f; padding:24px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .card { background: rgba(255,255,255,0.95); border-radius: 24px; padding: 22px; margin-bottom: 20px; box-shadow: 0 16px 38px rgba(0,0,0,0.12); }
+    h1 { color: #ff5fa2; margin: 0 0 10px; }
+    p { line-height: 1.7; }
+    .preview { display: grid; gap: 18px; }
+    .preview article { border-radius: 20px; background: #fff5fe; padding: 14px; }
+    .preview img, .preview video { width: min(100%, 420px); margin: 0 auto; display:block; border-radius:16px; aspect-ratio: 9 / 16; object-fit: cover; background:#f8e7ff; }
+    .media-label { margin-top: 10px; font-weight: 600; color:#6c3d91; }
+    audio { width:100%; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Selamat Ulang Tahun, Naya!</h1>
+      <p>${escapeHtml(message)}</p>
+    </div>
+    <div class="card">
+      <h2>Preview Media</h2>
+      <div class="preview">
+        ${mediaMarkup.length ? mediaMarkup.join('') : '<p>Tidak ada media yang dipilih.</p>'}
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = url;
+      downloadLink.download = 'ucapan-ulang-tahun-naya.html';
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.open(url, '_blank', 'noopener,noreferrer');
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      setShareStatus('Website mandiri berhasil dibuat. File HTML siap diunduh dan diunggah ke GitHub Pages/Netlify.');
+    }
+
+    function setShareStatus(message) {
+      shareStatus.textContent = message;
+    }
+
+    function getPrettyShareUrl() {
+      const customUrl = publicUrlInput.value.trim();
+      if (customUrl) {
+        return customUrl.replace(/\/$/, '');
+      }
+
+      if (window.location.protocol === 'file:') {
+        return 'https://nama-user.github.io/birthday-card-website/';
+      }
+
+      return window.location.href;
+    }
+
+    async function shareWebsiteLink() {
+      const shareUrl = getPrettyShareUrl();
+
+      if (window.location.protocol === 'file:') {
+        setShareStatus('Buka halaman ini lewat server lokal/hosting terlebih dahulu agar link bisa dibagikan ke ponsel.');
+        return;
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Ucapan Ulang Tahun Naya',
+            text: 'Lihat ucapan ulang tahun ini',
+            url: shareUrl
+          });
+          setShareStatus('Link berhasil dibagikan dari ponsel.');
+          return;
+        } catch (error) {
+          setShareStatus('Bagikan dibatalkan.');
+          return;
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareStatus(`Link berhasil disalin: ${shareUrl}`);
+      } else {
+        setShareStatus(`Salin tautan ini: ${shareUrl}`);
+      }
+    }
+
+    function createDecorations() {
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < 18; i += 1) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = '💖';
+        heart.style.left = `${Math.random() * 100}vw`;
+        heart.style.top = `${Math.random() * 100}vh`;
+        heart.style.animationDuration = `${6 + Math.random() * 5}s`;
+        heart.style.animationDelay = `${-Math.random() * 10}s`;
+        fragment.appendChild(heart);
+      }
+
+      for (let i = 0; i < 16; i += 1) {
+        const star = document.createElement('div');
+        star.className = 'floating-star';
+        star.textContent = '⭐';
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.top = `${Math.random() * 100}vh`;
+        star.style.animationDuration = `${4 + Math.random() * 4}s`;
+        star.style.animationDelay = `${-Math.random() * 10}s`;
+        fragment.appendChild(star);
+      }
+
+      document.body.appendChild(fragment);
+    }
+
+    function burstConfetti() {
+      for (let i = 0; i < 24; i += 1) {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.left = '50%';
+        confetti.style.top = '20%';
+        confetti.style.width = '10px';
+        confetti.style.height = '18px';
+        confetti.style.background = ['#ff6fa8', '#ffd25f', '#8a3ffc', '#6ed7ff'][i % 4];
+        confetti.style.borderRadius = '2px';
+        confetti.style.zIndex = '3';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.transform = 'translate(-50%, -50%) rotate(0deg)';
+        confetti.style.animation = `floatUp 1.6s ease-out forwards`;
+        confetti.style.animationDelay = `${i * 0.01}s`;
+        const angle = (i / 24) * Math.PI * 2;
+        const distance = 80 + Math.random() * 120;
+        confetti.animate([
+          { transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) rotate(360deg)`, opacity: 0 }
+        ], {
+          duration: 1400,
+          easing: 'ease-out',
+          fill: 'forwards'
+        });
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 1600);
+      }
+    }
+
+    nameInput.addEventListener('input', updateMessage);
+    messageInput.addEventListener('input', updateMessage);
+    downloadBtn.addEventListener('click', () => {
+      updateMessage();
+      openCardAsWebsite();
+    });
+    shareLinkBtn.addEventListener('click', () => {
+      shareWebsiteLink();
+    });
+    imageInput.addEventListener('change', async () => {
+      await syncMediaFromInputsAndPersist();
+    });
+    videoInput.addEventListener('change', async () => {
+      await syncMediaFromInputsAndPersist();
+    });
+    audioInput.addEventListener('change', async () => {
+      await syncMediaFromInputsAndPersist();
+    });
+
+    greetingForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      updateMessage();
+      await syncMediaFromInputsAndPersist();
+      burstConfetti();
+    });
+
+    createDecorations();
+    updateMessage();
+    (async () => {
+      const restored = await loadSavedMediaState();
+      if (restored.images.length || restored.video || restored.audios.length) {
+        currentMediaState = restored;
+        renderMediaState(currentMediaState);
+        updateAudioFromState(currentMediaState);
+      } else {
+        updateAudioFromState(currentMediaState);
+      }
+      burstConfetti();
+    })();
+  </script>
+</body>
+</html>
